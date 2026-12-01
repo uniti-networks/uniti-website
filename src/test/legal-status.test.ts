@@ -12,7 +12,7 @@ describe("legal draft status", () => {
   it("does not apply draft treatment to the hub", () => {
     expect(isLegalDraft()).toBe(false);
   });
-  it.each(["/privacy/ghana", "/privacy/kenya", "/terms/kenya"])("keeps %s in draft", (path) => {
+  it.each(["/privacy/kenya", "/terms/kenya"])("keeps %s in draft", (path) => {
     const document = legalCountries.flatMap(country => country.documents).find(document => document.path === path);
     expect(document?.status).toBe("draft");
   });
@@ -20,6 +20,13 @@ describe("legal draft status", () => {
     const document = legalCountries.flatMap(country => country.documents).find(document => document.path === "/terms/ghana");
     expect(document?.status).toBe("final");
     expect(document?.lastUpdated).toBe("November 18, 2026");
+  });
+  it("marks the Ghana privacy policy as final with the December 1st, 2026 date", () => {
+    const document = legalCountries.flatMap(country => country.documents).find(document => document.path === "/privacy/ghana");
+    expect(document?.status).toBe("final");
+    expect(document?.lastUpdated).toBe("December 1st, 2026");
+    expect(document?.intro).toBeNull();
+    expect(document?.description).not.toMatch(/draft/i);
   });
   it("lists Ghana before Kenya", () => {
     expect(legalCountries.map(group => group.country)).toEqual(["Ghana", "Kenya"]);

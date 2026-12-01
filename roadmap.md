@@ -2,6 +2,7 @@
 - [x] Add a top "explore the fit for your market" contact CTA in the hero, keep the bottom CTA, and verify desktop/phone.
 
 # Legal pages
+- [x] Finalize the Ghana privacy policy with the December 1st, 2026 text and drop its draft treatment.
 - [x] Add status-driven draft notice and repeating watermark.
 - [x] Create exact Ghana adaptations, list Ghana first, and add direct routes.
 - [x] Verify all four documents at desktop and 390px, including notice, watermark, hub, and footer.
